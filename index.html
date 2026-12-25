@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+  <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MotoCatalog | Catálogo de Motocicletas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-950 text-slate-100 font-sans antialiased">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur border-b border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl font-extrabold tracking-tight text-red-500">MOTO<span class="text-white">CATALOG</span></span>
+        </div>
+        <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-300">
+          <a href="#catalogo" class="hover:text-red-400 transition">Catálogo</a>
+          <a href="#contacto" class="hover:text-red-400 transition">Contacto</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative py-16 px-4 text-center bg-gradient-to-b from-slate-900 to-slate-950">
+      <div class="max-w-3xl mx-auto">
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
+          Encuentra tu próxima <span class="text-red-500">máquina</span>
+        </h1>
+        <p class="text-slate-400 text-lg mb-8">
+          Explora nuestra selección de motocicletas deportivas, urbanas y de aventura.
+        </p>
+        <a href="#catalogo" class="inline-block bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-lg transition">
+          Ver Catálogo
+        </a>
+      </div>
+    </section>
+
+    <!-- Filtros y Catálogo -->
+    <main id="catalogo" class="max-w-6xl mx-auto px-4 py-12">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <h2 class="text-2xl font-bold">Modelos Disponibles</h2>
+        <div class="flex flex-wrap gap-2" id="filtros">
+          <button onclick="filtrar('todas')" class="filter-btn active bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition">Todas</button>
+          <button onclick="filtrar('Deportiva')" class="filter-btn bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-lg text-sm font-medium transition">Deportivas</button>
+          <button onclick="filtrar('Naked')" class="filter-btn bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-lg text-sm font-medium transition">Naked</button>
+          <button onclick="filtrar('Adventure')" class="filter-btn bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-lg text-sm font-medium transition">Adventure</button>
+        </div>
+      </div>
+
+      <!-- Grid de Motos -->
+      <div id="grid-motos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Se llena automáticamente con JavaScript -->
+      </div>
+    </main>
+
+    <!-- Footer / Contacto -->
+    <footer id="contacto" class="border-t border-slate-800 bg-slate-900 py-10 mt-12">
+      <div class="max-w-6xl mx-auto px-4 text-center text-slate-400 text-sm">
+        <p class="font-semibold text-slate-200 mb-2">MotoCatalog</p>
+        <p>¿Te interesa algún modelo? Escríbenos a <span class="text-red-400">ventas@motocatalog.com</span></p>
+        <p class="mt-4 text-xs text-slate-500">©️ 2026 MotoCatalog. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <script>
+      const motos = [
+        {
+          nombre: "Yamaha YZF-R7",
+          categoria: "Deportiva",
+          precio: "$9,199",
+          cilindraje: "689 cc",
+          potencia: "73 HP",
+          imagen: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          nombre: "Kawasaki Z900",
+          categoria: "Naked",
+          precio: "$9,899",
+          cilindraje: "948 cc",
+          potencia: "125 HP",
+          imagen: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          nombre: "BMW R 1250 GS",
+          categoria: "Adventure",
+          precio: "$17,995",
+          cilindraje: "1254 cc",
+          potencia: "136 HP",
+          imagen: "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          nombre: "Ducati Panigale V2",
+          categoria: "Deportiva",
+          precio: "$18,595",
+          cilindraje: "955 cc",
+          potencia: "155 HP",
+          imagen: "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          nombre: "KTM 790 Duke",
+          categoria: "Naked",
+          precio: "$9,499",
+          cilindraje: "799 cc",
+          potencia: "105 HP",
+          imagen: "https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          nombre: "Honda Africa Twin",
+          categoria: "Adventure",
+          precio: "$14,799",
+          cilindraje: "1084 cc",
+          potencia: "101 HP",
+          imagen: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80"
+        }
+      ];
+
+      function renderMotos(lista) {
+        const grid = document.getElementById("grid-motos");
+        grid.innerHTML = lista.map(moto => `
+          <article class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-red-500/60 transition flex flex-col">
+            <img src="${moto.imagen}" alt="${moto.nombre}" class="w-full h-52 object-cover" />
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block text-xs font-semibold uppercase tracking-wider text-red-400 mb-1">${moto.categoria}</span>
+                <h3 class="text-xl font-bold text-white mb-2">${moto.nombre}</h3>
+                <div class="flex gap-4 text-sm text-slate-400 mb-4">
+                  <span>⚙️ ${moto.cilindraje}</span>
+                  <span>⚡ ${moto.potencia}</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+                <span class="text-xl font-extrabold text-white">${moto.precio}</span>
+                <a href="#contacto" class="bg-slate-800 hover:bg-red-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
+                  Consultar
+                </a>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      function filtrar(categoria) {
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+          btn.classList.remove("bg-red-600", "text-white");
+          btn.classList.add("bg-slate-800", "text-slate-200");
+        });
+        event.target.classList.remove("bg-slate-800", "text-slate-200");
+        event.target.classList.add("bg-red-600", "text-white");
+
+        if (categoria === "todas") {
+          renderMotos(motos);
+        } else {
+          renderMotos(motos.filter(m => m.categoria === categoria));
+        }
+      }
+
+      renderMotos(motos);
+    </script>
+  </body>
+  </html>
